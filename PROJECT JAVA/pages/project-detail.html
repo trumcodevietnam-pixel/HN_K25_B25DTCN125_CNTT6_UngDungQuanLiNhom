@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết dự án - Team Management</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/project-detail.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Quản Lý Dự Án</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Dự Án</a></li>
+          <li><a href="#">Nhiệm Vụ của tôi</a></li>
+          <li><a href="#" onclick="logout()">Đăng Xuất</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-wrapper">
+      <div class="project-detail-card">
+        <div class="project-header-grid">
+          <div class="project-info-section">
+            <h1 id="pj-name">Đang tải...</h1>
+            <p id="pj-desc">Đang tải mô tả dự án...</p>
+            <div class="action-add-task">
+              <button class="btn btn-primary" onclick="toggleTaskModal(true)">
+                + Thêm nhiệm vụ
+              </button>
+            </div>
+          </div>
+
+          <div class="member-section">
+            <div class="member-header">
+              <span>Thành viên</span>
+              <button class="btn-add-member">+ Thêm thành viên</button>
+            </div>
+            <div class="member-list">
+              <div class="member-item">
+                <div class="avatar avt-blue">AN</div>
+                <div class="member-info">
+                  <strong>An Nguyễn</strong><br /><small>Project owner</small>
+                </div>
+              </div>
+              <div class="member-item">
+                <div class="avatar avt-purple">BN</div>
+                <div class="member-info">
+                  <strong>Bách Nguyễn</strong><br /><small
+                    >Frontend developer</small
+                  >
+                </div>
+              </div>
+              <button class="btn-more-circle">...</button>
+            </div>
+          </div>
+        </div>
+        <div class="task-toolbar">
+          <div class="toolbar-right-group">
+            <select class="sort-select">
+              <option>Sắp xếp theo</option>
+            </select>
+            <div class="search-box">
+              <input
+                type="text"
+                id="taskSearch"
+                placeholder="Tìm kiếm nhiệm vụ..."
+                onkeyup="handleTaskSearch(this.value)"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="task-table-container">
+          <h3 class="table-title">Danh Sách Nhiệm Vụ</h3>
+          <table class="task-table">
+            <thead>
+              <tr>
+                <th style="text-align: left; padding-left: 20px">
+                  Tên Nhiệm Vụ
+                </th>
+                <th>Người Phụ Trách</th>
+                <th>Ưu Tiên</th>
+                <th>Bắt Đầu</th>
+                <th>Hạn Chót</th>
+                <th>Tiến độ</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="task-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <div id="taskModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle">Thêm/sửa nhiệm vụ</h3>
+          <span class="close-btn" onclick="toggleTaskModal(false)"
+            >&times;</span
+          >
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Tên nhiệm vụ</label>
+            <input
+              type="text"
+              id="taskName"
+              placeholder="Nhập tên nhiệm vụ..."
+            />
+            <small
+              id="taskNameError"
+              style="
+                color: #ef4444;
+                font-size: 11px;
+                display: none;
+                margin-top: 4px;
+              "
+            >
+              Tên nhiệm vụ đã tồn tại hoặc không hợp lệ
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Người phụ trách</label>
+            <select id="taskOwner">
+              <option value="">Chọn người phụ trách</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Trạng thái</label>
+            <select id="taskType">
+              <option value="">Chọn trạng thái</option>
+              <option value="todo">To do</option>
+              <option value="inprogress">In Progress</option>
+              <option value="pending">Pending</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Ngày bắt đầu</label>
+            <input type="date" id="taskStart" />
+          </div>
+
+          <div class="form-group">
+            <label>Hạn cuối</label>
+            <input type="date" id="taskDeadline" />
+          </div>
+
+          <div class="form-group">
+            <label>Độ ưu tiên</label>
+            <select id="taskPriority">
+              <option value="">Chọn độ ưu tiên</option>
+              <option value="Thấp">Thấp</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Cao">Cao</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Tiến độ</label>
+            <select id="taskStatus">
+              <option value="">Chọn tiến độ</option>
+              <option value="Đúng tiến độ">Đúng tiến độ</option>
+              <option value="Có rủi ro">Có rủi ro</option>
+              <option value="Trễ hạn">Trễ hạn</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn"
+            style="background: #64748b; color: white"
+            onclick="toggleTaskModal(false)"
+          >
+            Huỷ
+          </button>
+          <button class="btn btn-primary" onclick="saveTask()">Lưu</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/project-detail.js"></script>
+  </body>
+</html>

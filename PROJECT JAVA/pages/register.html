@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register</title>
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/register.css" />
+  </head>
+  <body>
+    <div class="dki"><p><h3> Trang đăng ký </h3> </p></div>
+    <div class="register-wrapper">
+      <h1 class="main-title">Đăng Ký</h1>
+      <div class="container">
+        <div class="input-group">
+          <label for="name">Họ và tên</label>
+          <input id="name" placeholder="Nhập họ và tên" />
+          <p id="error-name" class="error-msg"></p>
+        </div>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input id="email" autocomplete="off" placeholder="Địa chỉ email" />
+          <p id="error-email" class="error-msg"></p>
+        </div>
+        <div class="input-group">
+          <label for="password">Mật khẩu</label>
+          <input
+            id="password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Mật khẩu"
+          />
+          <p id="error-password" class="error-msg"></p>
+        </div>
+        <div class="input-group">
+          <label for="confirm">Xác nhận mật khẩu</label>
+          <input id="confirm" type="password" placeholder="Xác nhận mật khẩu" />
+          <p id="error-confirm" class="error-msg"></p>
+        </div>
+        <button class="btn-register" onclick="register(event)">Đăng Ký</button>
+        <p class="footer-link">
+          Bạn đã có tài khoản? <a href="login.html">Đăng nhập</a>
+        </p>
+      </div>
+    </div>
+
+   <script src="../js/register.js"></script>
+  </body>
+</html>

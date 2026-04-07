@@ -1,0 +1,113 @@
+.dki {
+  background: #1f1f1f;
+  color: white;
+  padding: 10px;
+}
+/* Wrapper */
+.register-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Title */
+.main-title {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #111;
+}
+
+/* Form box */
+.container {
+  width: 360px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Input group */
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Input */
+.input-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Error text */
+.error-msg {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+  min-height: 14px;
+}
+
+/* Button */
+.btn-register {
+  width: 100%;
+  padding: 11px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+
+.btn-register:hover {
+  background: #1d4ed8;
+}
+
+/* Footer link */
+.footer-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #666;
+}
+
+.footer-link a {
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.footer-link a:hover {
+  text-decoration: underline;
+}
+/* Chỉ thay đổi màu viền khi có lỗi */
+.input-error {
+  border-color: red !important;
+  outline: none; /* Bỏ viền đen mặc định của trình duyệt */
+}
+
+/* Hiệu ứng khi click vào ô đang bị lỗi */
+.input-error:focus {
+  border-color: red !important;
+  /* Tạo hiệu ứng bóng mờ màu đỏ nhẹ quanh viền cho chuyên nghiệp */
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.15) !important;
+}

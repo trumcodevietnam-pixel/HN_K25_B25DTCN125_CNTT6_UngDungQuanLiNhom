@@ -1,0 +1,317 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body {
+  background-color: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar thu gọn lại một chút */
+.navbar {
+  background: #1e293b;
+  padding: 12px 0;
+  color: white;
+}
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+.nav-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 13.5px;
+}
+.nav-links a.active {
+  color: white;
+  font-weight: 600;
+}
+
+/* Card chính - Tối ưu cho màn hình 100% */
+.content-wrapper {
+  flex: 1;
+  padding: 25px 20px;
+  display: flex;
+  justify-content: center;
+}
+.project-card {
+  background: white;
+  width: 100%;
+  max-width: 1100px;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 19px;
+  margin-bottom: 20px;
+  color: #334155;
+}
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.btn-add {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.search-input {
+  border: 1px solid #cbd5e1;
+  padding: 9px 12px;
+  border-radius: 6px;
+  width: 260px;
+  font-size: 14px;
+}
+
+/* Bảng dữ liệu */
+.table-section {
+  flex: 1;
+  min-height: 350px;
+}
+.project-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.project-table thead th {
+  background: #1e293b;
+  color: white;
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+.project-table td {
+  padding: 10px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13.5px;
+  height: 52px;
+}
+
+.action-group {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+.btn-sm {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 11.5px;
+}
+.btn-yellow {
+  background: #f59e0b;
+}
+.btn-red {
+  background: #ef4444;
+}
+.btn-blue {
+  background: #2563eb;
+}
+
+/* Phân trang */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+  margin-top: auto;
+}
+.page-btn {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #3b82f6;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.page-btn.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* Modal tinh chỉnh bo góc và khoảng cách */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: white;
+  width: 460px;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: slideDown 0.25s;
+}
+.modal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+}
+.modal-body {
+  padding: 20px;
+}
+.modal-footer {
+  padding: 0 20px 20px 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+/* Thêm vào main.css hoặc block style */
+.modal-confirm {
+  max-width: 400px; /* Nhỏ hơn modal thêm mới */
+}
+
+.btn-red {
+  background-color: #d9534f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-red:hover {
+  background-color: #c9302c;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+.input-error {
+  border-color: #f87171 !important;
+}
+.error-text {
+  color: #f87171;
+  font-size: 11px;
+  margin-top: 4px;
+  display: block;
+}
+
+.btn-huý {
+  background: #6b7280;
+  color: white;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-lưu {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.footer {
+  background: #1e293b;
+  color: #94a3b8;
+  text-align: center;
+  padding: 12px;
+  font-size: 12px;
+}
+/* Container chính */
+.content-wrapper {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Để card không bị kéo dãn toàn màn hình */
+}
+
+.project-card {
+  background: white;
+  width: 100%;
+  max-width: 1100px; /* Độ rộng vừa phải cho màn hình 100% */
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  min-height: 550px; /* Giữ chiều cao cố định để không bị giật trang */
+}
+
+/* Đảm bảo bảng chiếm không gian giữa */
+.table-section {
+  flex-grow: 1;
+}
+
+/* Căn giữa phân trang và đẩy xuống dưới cùng của Card */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9; /* Đường kẻ mờ ngăn cách bảng */
+}
+
+.pagination {
+  display: flex;
+  gap: 5px;
+}
+
+/* Style cho nút bấm phân trang vuông vắn như ảnh */
+.page-btn {
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #3b82f6;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.page-btn.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}

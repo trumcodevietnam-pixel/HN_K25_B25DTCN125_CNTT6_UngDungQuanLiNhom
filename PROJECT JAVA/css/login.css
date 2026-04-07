@@ -1,0 +1,106 @@
+.dnhap {
+  background: #1f1f1f;
+  color: white;
+  padding: 10px;
+}
+/* Nền trắng toàn trang */
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #ffffff;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.login-main-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #000;
+}
+
+/* Bảng đăng nhập đổ bóng nhẹ */
+.login-container {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 400px;
+  text-align: center;
+  border: 1px solid #f0f0f0;
+}
+
+.input-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+}
+
+/* Chỉ báo đỏ viền, giữ nền trắng */
+.input-group input.error {
+  border: 1.5px solid #ef4444 !important; /* Độ dày vừa phải để trông tinh tế */
+  background-color: #ffffff !important; /* Ép nền về màu trắng */
+  outline: none;
+}
+/* Tùy chọn: Thêm hiệu ứng khi click vào ô đang lỗi để đồng bộ */
+.input-group input.error:focus {
+  border-color: #ef4444 !important;
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 4px;
+  min-height: 15px;
+}
+
+/* Nút bấm sạch sẽ, không viền */
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background-color: #1877f2;
+  color: white;
+  border: none !important;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-login:hover {
+  background-color: #166fe5;
+}
+
+.error-msg-general {
+  color: #ef4444;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.footer-link {
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.footer-link a {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: bold;
+}

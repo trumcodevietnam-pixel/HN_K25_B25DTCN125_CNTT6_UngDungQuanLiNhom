@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản Lý Dự Án - Team Management</title>
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Quản Lý Dự Án</div>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Dự Án</a></li>
+          <li><a href="#">Nhiệm Vụ của tôi</a></li>
+          <li><a href="#" onclick="logout()">Đăng Xuất</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-wrapper">
+      <div class="project-card">
+        <h2 class="card-title">Quản Lý Dự Án Nhóm</h2>
+        <div class="toolbar">
+          <button class="btn btn-add" onclick="openModal()">
+            + Thêm Dự Án
+          </button>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Tìm kiếm dự án..."
+            onkeyup="handleSearch()"
+          />
+        </div>
+
+        <div class="table-section">
+          <p class="table-label">Danh Sách Dự Án</p>
+          <table class="project-table">
+            <thead>
+              <tr>
+                <th style="width: 10%">ID</th>
+                <th style="width: 65%">Tên Dự Án</th>
+                <th style="width: 25%; text-align: center">Hành Động</th>
+              </tr>
+            </thead>
+            <tbody id="project-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-container">
+          <div id="paginationWrapper" class="pagination"></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="projectModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Thêm dự án</h3>
+          <span class="close-btn" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Tên dự án</label>
+            <input
+              type="text"
+              id="newProjectName"
+              placeholder="Nhập tên dự án..."
+              oninput="
+                this.classList.remove('input-error');
+                document.getElementById('nameError').style.display = 'none';
+              "
+            />
+            <span
+              id="nameError"
+              class="error-text"
+              style="
+                display: none;
+                color: red;
+                font-size: 12px;
+                margin-top: 4px;
+              "
+            ></span>
+          </div>
+          <div class="form-group" style="margin-top: 12px">
+            <label>Mô tả dự án</label>
+            <textarea
+              id="projectDesc"
+              rows="4"
+              placeholder="Mô tả dự án..."
+              oninput="
+                this.classList.remove('input-error');
+                document.getElementById('descError').style.display = 'none';
+              "
+            ></textarea>
+            <span
+              id="descError"
+              class="error-text"
+              style="
+                display: none;
+                color: red;
+                font-size: 12px;
+                margin-top: 4px;
+              "
+            ></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-huý" onclick="closeModal()">Huỷ</button>
+          <button class="btn-lưu" onclick="saveProject()">Lưu</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="deleteConfirmModal" class="modal">
+      <div class="modal-content modal-confirm">
+        <div class="modal-header"><h3>Xác nhận xoá</h3></div>
+        <div class="modal-body"><p>Bạn chắc chắn muốn xoá dự án này?</p></div>
+        <div class="modal-footer">
+          <button class="btn-huý" onclick="closeDeleteModal()">Huỷ</button>
+          <button class="btn-red" id="confirmDeleteBtn">Xoá</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>© 2025 Team management. All rights reserved.</p>
+    </footer>
+    <script src="../js/main.js"></script>
+  </body>
+</html>
